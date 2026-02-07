@@ -1,0 +1,53 @@
+.sidebar {
+
+  width: 240px;
+
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+
+  color: white;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100vh;
+
+}
+
+
+/* Push profile to bottom */
+.bottom {
+
+  margin-top: auto;
+
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+}
+
+
+/* Profile style */
+.profile {
+
+  display: block;
+
+  padding: 10px;
+
+  border-radius: 8px;
+
+  color: white;
+
+  text-decoration: none;
+
+  background: rgba(255,255,255,0.05);
+
+}
+
+
+.profile:hover {
+
+  background: rgba(255,255,255,0.15);
+
+}

@@ -1,0 +1,66 @@
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Manager Panel</h3>
+
+    <ul>
+      <li routerLink="/manager/todo-list" routerLinkActive="active" (click)="goToTodoList()" (keydown.enter)="goToTodoList()">
+        Todo List
+      </li>
+      <li routerLink="/manager/user-list" routerLinkActive="active" (click)="goToUserList()" (keydown.enter)="goToUserList()">
+        User List
+      </li>
+    </ul>
+
+    <!-- Bottom profile section -->
+    <div class="bottom">
+      <a
+        class="profile"
+        (click)="goToProfile()"
+        style="cursor:pointer;"
+      >
+        {{ CurrentUser?.username }}
+      </a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <div class="content">
+
+    <!-- Show todo-list by default (when not on profile page) -->
+    <div class="todo-card" *ngIf="!isProfilePage && !isUserListPage">
+      <h2>Todo List</h2>
+      <app-todo-list
+        [currentUser]="CurrentUser"
+        [activeTasks]="activeTasks"
+        [completedTasks]="completedTasks"
+        [openAddTaskModal]="openAddTaskModal"
+        [currentTaskId]="currentTaskId"
+        [isEditMode]="isEditMode"
+        [newTask]="newTask"
+        [updateTaskData]="updateTaskData"
+        (addTaskEvent)="addTask($event)"
+        (updateTaskEvent)="updateTask()"
+        (deleteTaskEvent)="deleteTask($event)"
+        (markCompleteEvent)="onMarkComplete($event)"
+        (editTaskEvent)="openEditModal($event)"
+        (closeModalEvent)="closeModal()"
+        (loadTasksEvent)="loadTasks()"
+        (openAddTaskModalEvent)="openAddTaskModalClick()"
+      ></app-todo-list>
+    </div>
+
+    <!-- Show user-list when on user-list page -->
+    <div class="user-list-card" *ngIf="isUserListPage">
+      <app-user-list></app-user-list>
+    </div>
+
+    <!-- Show profile when on profile page -->
+    <div class="profile-card" *ngIf="isProfilePage">
+         <app-profile [CurrentUser]="CurrentUser"></app-profile>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,74 @@
+/* Page card */
+.page-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-left: 260px;
+  margin-top: 20px;
+  margin-right: 20px;
+}
+
+/* Title */
+.page-card h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+thead {
+  background-color: #f1f5f9;
+}
+
+th {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Column widths */
+th:nth-child(1) { width: 25%; } /* Name */
+th:nth-child(2) { width: 35%; } /* Email */
+th:nth-child(3) { width: 20%; } /* Phone */
+th:nth-child(4) { width: 20%; } /* Action */
+
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  vertical-align: middle;
+}
+
+/* Row hover */
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Revoke button */
+button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease-in-out;
+  background-color: #2e7d32;
+  color: #fff;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}

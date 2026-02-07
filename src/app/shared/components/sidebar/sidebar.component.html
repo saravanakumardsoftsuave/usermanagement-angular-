@@ -1,0 +1,31 @@
+<div class="sidebar">
+
+  <div class="top">
+    <div class="item" routerLink="/admin/user-list" routerLinkActive="active">
+      User List
+    </div>
+
+    <div class="item" routerLink="/admin/user-create" routerLinkActive="active">
+      Create User
+    </div>
+
+    <div class="item" routerLink="/admin/user-revoke" routerLinkActive="active">
+      Revoke User
+    </div>
+  </div>
+
+  <!-- Bottom profile like ChatGPT -->
+<div class="bottom">
+  <a
+    class="profile"
+    routerLink="/admin/profile"
+    routerLinkActive="active"
+    style="cursor:pointer; display:block;"
+  >
+    {{ CurrentUser?.username }}
+  </a>
+</div>
+
+  </div>
+
+

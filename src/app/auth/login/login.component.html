@@ -1,0 +1,40 @@
+<div class="auth-container">
+
+  <!-- Login Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="login()" class="auth-form">
+    <h2>Login</h2>
+
+    <input type="text"
+           placeholder="Username"
+           formControlName="username"
+           class="input">
+    <div class="error"
+          *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+      <div *ngIf="loginForm.get('username')?.errors?.['required']">
+        Username is required.
+      </div>
+    </div>
+
+    <input type="password"
+           placeholder="Password"
+           formControlName="password"
+           class="input">
+    <div class="error"
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+      <div *ngIf="loginForm.get('password')?.errors?.['required']">
+        Password is required.
+      </div>
+    </div>
+
+    <button class="submit" type="submit" [disabled]="loginForm.invalid">
+      LOG IN
+    </button>
+
+    <p class="toggle-text">
+  Don't have an account? 
+  <a routerLink="/signup" class="toggle-link">Sign Up</a>
+</p>
+
+  </form>
+
+</div>

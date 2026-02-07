@@ -1,0 +1,265 @@
+<!-- ===== PROFILE PAGE ===== -->
+
+<!-- Top Bar/Navbar -->
+<div class="profile-navbar">
+  <div class="user-name">
+    {{ CurrentUser?.username }}
+  </div>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</div>
+
+<!-- Profile Container -->
+<div class="profile-container">
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="avatar">
+      {{ CurrentUser?.first_name?.[0] }}{{ CurrentUser?.last_name?.[0] }}
+    </div>
+
+    <div class="profile-info">
+      <h2>{{ CurrentUser?.first_name }} {{ CurrentUser?.last_name }}</h2>
+      <p class="email">{{ CurrentUser?.email }}</p>
+      <p class="phone">{{ CurrentUser?.phone }}</p>
+      <span class="role-badge">{{ CurrentUser?.role }}</span>
+      <button class="edit-profile-btn" (click)="openEditPopup()">
+        <span class="edit-icon">✏</span>
+        Edit Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Details Grid -->
+  <div class="details-section">
+    <div class="details-grid">
+      <div class="detail-card">
+        <label>Gender:</label>
+        <span>{{ CurrentUser?.gender }}</span>
+      </div>
+      <div class="detail-card">
+        <label>DOB:</label>
+        <span>{{ CurrentUser?.date_of_birth }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Blood Group:</label>
+        <span>{{ CurrentUser?.blood_group }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Marital Status:</label>
+        <span>{{ CurrentUser?.marital_status }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Nationality:</label>
+        <span>{{ CurrentUser?.nationality }}</span>
+      </div>
+      <div class="detail-card">
+        <label>City:</label>
+        <span>{{ CurrentUser?.city }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Department:</label>
+        <span>{{ CurrentUser?.department }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Designation:</label>
+        <span>{{ CurrentUser?.designation }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Employee ID:</label>
+        <span>{{ CurrentUser?.employee_id }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Work Location:</label>
+        <span>{{ CurrentUser?.work_location }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Qualification:</label>
+        <span>{{ CurrentUser?.qualification }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Experience:</label>
+        <span>{{ CurrentUser?.experience_years }} Years</span>
+      </div>
+      <div class="detail-card">
+        <label>Skills:</label>
+        <span>{{ CurrentUser?.skills }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Address Line 1:</label>
+        <span>{{ CurrentUser?.address_line1 }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Address Line 2:</label>
+        <span>{{ CurrentUser?.address_line2 }}</span>
+      </div>
+      <div class="detail-card">
+        <label>State:</label>
+        <span>{{ CurrentUser?.state }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Country:</label>
+        <span>{{ CurrentUser?.country }}</span>
+      </div>
+      <div class="detail-card">
+        <label>Pincode:</label>
+        <span>{{ CurrentUser?.pincode }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== EDIT PROFILE MODAL ===== -->
+
+<div class="modal-backdrop" *ngIf="showEditPopup">
+  <div class="modal">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3>Edit Profile</h3>
+      <span class="close-btn" (click)="closePopup()">×</span>
+    </div>
+
+    <!-- Modal Tabs -->
+    <div class="modal-tabs">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeSection === 'personal'"
+        (click)="activeSection = 'personal'">
+        Personal
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeSection === 'address'"
+        (click)="activeSection = 'address'">
+        Address
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeSection === 'employee'"
+        (click)="activeSection = 'employee'">
+        Employee
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+
+      <!-- Personal Tab -->
+      <div *ngIf="activeSection === 'personal'" class="form-grid">
+        <input 
+          type="text"
+          placeholder="First Name" 
+          [(ngModel)]="editUser.first_name">
+        <input 
+          type="text"
+          placeholder="Last Name" 
+          [(ngModel)]="editUser.last_name">
+        <input 
+          type="text"
+          placeholder="Username" 
+          [(ngModel)]="editUser.username">
+        <input 
+          type="email"
+          placeholder="Email" 
+          [(ngModel)]="editUser.email">
+        <input 
+          type="tel"
+          placeholder="Phone" 
+          [(ngModel)]="editUser.phone">
+        <input 
+          type="text"
+          placeholder="Gender" 
+          [(ngModel)]="editUser.gender">
+        <input 
+          type="date"
+          placeholder="Date of Birth" 
+          [(ngModel)]="editUser.date_of_birth">
+        <input 
+          type="text"
+          placeholder="Blood Group" 
+          [(ngModel)]="editUser.blood_group">
+        <input 
+          type="text"
+          placeholder="Marital Status" 
+          [(ngModel)]="editUser.marital_status">
+        <input 
+          type="text"
+          placeholder="Nationality" 
+          [(ngModel)]="editUser.nationality">
+      </div>
+
+      <!-- Address Tab -->
+      <div *ngIf="activeSection === 'address'" class="form-grid">
+        <input 
+          type="text"
+          placeholder="Address Line 1" 
+          [(ngModel)]="editUser.address_line1">
+        <input 
+          type="text"
+          placeholder="Address Line 2" 
+          [(ngModel)]="editUser.address_line2">
+        <input 
+          type="text"
+          placeholder="City" 
+          [(ngModel)]="editUser.city">
+        <input 
+          type="text"
+          placeholder="State" 
+          [(ngModel)]="editUser.state">
+        <input 
+          type="text"
+          placeholder="Country" 
+          [(ngModel)]="editUser.country">
+        <input 
+          type="text"
+          placeholder="Pincode" 
+          [(ngModel)]="editUser.pincode">
+      </div>
+
+      <!-- Employee Tab -->
+      <div *ngIf="activeSection === 'employee'" class="form-grid">
+        <input 
+          type="text"
+          placeholder="Employee ID" 
+          [(ngModel)]="editUser.employee_id">
+        <input 
+          type="text"
+          placeholder="Department" 
+          [(ngModel)]="editUser.department">
+        <input 
+          type="text"
+          placeholder="Designation" 
+          [(ngModel)]="editUser.designation">
+        <input 
+          type="date"
+          placeholder="Joining Date" 
+          [(ngModel)]="editUser.joining_date">
+        <input 
+          type="text"
+          placeholder="Work Location" 
+          [(ngModel)]="editUser.work_location">
+        <input 
+          type="text"
+          placeholder="Qualification" 
+          [(ngModel)]="editUser.qualification">
+        <input 
+          type="text"
+          placeholder="Experience (Years)" 
+          [(ngModel)]="editUser.experience_years">
+        <input 
+          type="text"
+          placeholder="Skills" 
+          [(ngModel)]="editUser.skills">
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closePopup()">Cancel</button>
+      <button class="btn-save" (click)="saveProfile()">Save</button>
+    </div>
+
+  </div>
+</div>

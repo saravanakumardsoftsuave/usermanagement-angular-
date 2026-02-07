@@ -1,0 +1,203 @@
+<div class="todo-container">
+
+  <!-- Header -->
+  <div class="header">
+
+    <h1>My Tasks</h1>
+
+   <!-- NEW -->
+<button class="add-task-btn" (click)="openAddTaskModalClick()">
+      <span>+</span> Add Task
+    </button>
+
+  </div>
+
+
+  <!-- Active Tasks -->
+  <div class="tasks-section">
+
+    <h2>
+      Active Tasks
+      <span class="count">({{ activeTasks.length }})</span>
+    </h2>
+
+
+    <!-- List -->
+    <div class="task-list" *ngIf="activeTasks.length > 0">
+
+      <div class="task-item" *ngFor="let task of activeTasks">
+
+        <!-- Checkbox -->
+        <div class="task-checkbox">
+
+          <input
+            type="checkbox"
+            [id]="'task-' + task.id"
+            (change)="onMarkComplete(task)">
+
+          <label [for]="'task-' + task.id"></label>
+
+        </div>
+
+
+        <!-- Content -->
+        <div class="task-content">
+
+          <h3>{{ task.title }}</h3>
+
+          <div class="task-meta" *ngIf="task.description">
+
+            <span class="meta-item">
+              {{ task.description }}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Actions -->
+        <div class="task-actions">
+
+          <button
+            class="icon-btn edit"
+            (click)="openEditModal(task)">
+            ✏️
+          </button>
+
+          <button
+            class="icon-btn delete"
+            (click)="deleteTask(task.id!)">
+            🗑️
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Empty -->
+    <div class="empty-state" *ngIf="activeTasks.length === 0">
+
+      No active tasks. Add a new task to get started!
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Completed Tasks -->
+  <div class="tasks-section completed-section">
+
+    <h2>
+      Completed Tasks
+      <span class="count">({{ completedTasks.length }})</span>
+    </h2>
+
+
+    <div class="task-list" *ngIf="completedTasks.length > 0">
+
+      <div class="task-item completed" *ngFor="let task of completedTasks">
+
+
+        <div class="task-checkbox">
+
+          <input
+            type="checkbox"
+            checked
+            disabled>
+
+          <label></label>
+
+        </div>
+
+
+        <div class="task-content">
+
+          <h3>{{ task.title }}</h3>
+
+          <div class="task-meta" *ngIf="task.description">
+
+            {{ task.description }}
+
+          </div>
+
+        </div>
+
+
+        <div class="task-actions">
+
+          <button
+            class="icon-btn delete"
+            (click)="deleteTask(task.id!)">
+            🗑️
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="empty-state" *ngIf="completedTasks.length === 0">
+
+      No completed tasks yet.
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal-backdrop" *ngIf="openAddTaskModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <h2>{{ isEditMode ? 'Edit Task' : 'Add Task' }}</h2>
+
+      <button class="close-btn" (click)="closeModal()">×</button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <input
+        type="text"
+        [(ngModel)]="newTask.title"
+        placeholder="Task title">
+
+      <textarea
+        [(ngModel)]="newTask.description"
+        placeholder="Description">
+      </textarea>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button (click)="closeModal()">Cancel</button>
+
+      <button *ngIf="!isEditMode" (click)="addTask(newTask)">
+        Add
+      </button>
+
+      <button *ngIf="isEditMode" (click)="updateTask()">
+        Update
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

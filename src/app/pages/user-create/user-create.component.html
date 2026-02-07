@@ -1,0 +1,317 @@
+<div class="form-wrapper">
+  <h2>Create User</h2>
+  
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" style="color: #b71c1c; background: #ffebee; padding: 12px; border-radius: 4px; margin-bottom: 15px;">
+    {{ errorMessage }}
+  </div>
+  
+  <!-- Success Message -->
+  <div *ngIf="successMessage" style="color: #1b5e20; background: #e8f5e9; padding: 12px; border-radius: 4px; margin-bottom: 15px;">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="userform" (ngSubmit)="submit()">
+    <!-- Personal -->
+    <div class="section">
+      <h3>Personal Details</h3>
+      <div class="grid">
+        
+        <!-- First Name -->
+        <div>
+          <label for="first_name">First Name</label>
+          <input id="first_name" formControlName="first_name" placeholder="First Name">
+          <div class="error" *ngIf="userform.get('first_name')?.touched && userform.get('first_name')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('first_name')?.errors?.['required']">First Name is required.</span>
+          </div>
+        </div>
+
+        <!-- Last Name -->
+        <div>
+          <label for="last_name">Last Name</label>
+          <input id="last_name" formControlName="last_name" placeholder="Last Name">
+          <div class="error" *ngIf="userform.get('last_name')?.touched && userform.get('last_name')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('last_name')?.errors?.['required']">Last Name is required.</span>
+          </div>
+        </div>
+
+        <!-- Username -->
+        <div>
+          <label for="username">Username</label>
+          <input id="username" formControlName="username" placeholder="Username">
+          <div class="error" *ngIf="userform.get('username')?.touched && userform.get('username')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('username')?.errors?.['required']">Username is required.</span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email">Email</label>
+          <input id="email" formControlName="email" placeholder="Email">
+          <div class="error" *ngIf="userform.get('email')?.touched && userform.get('email')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('email')?.errors?.['required']">Email is required.</span>
+            <span *ngIf="userform.get('email')?.errors?.['email']">Invalid email format.</span>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" formControlName="phone" placeholder="Phone">
+          <div class="error" *ngIf="userform.get('phone')?.touched && userform.get('phone')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('phone')?.errors?.['required']">Phone number is required.</span>
+            <span *ngIf="userform.get('phone')?.errors?.['pattern']">Invalid phone number format.</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="Password">
+          <div class="error" *ngIf="userform.get('password')?.touched && userform.get('password')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('password')?.errors?.['required']">Password is required.</span>
+            <span *ngIf="userform.get('password')?.errors?.['minlength']">Password must be at least 6 characters long.</span>
+          </div>
+        </div>
+        
+        <!-- Gender (Radio buttons) -->
+        <fieldset class="full">
+          <legend style="margin-right: 20px;">Gender:</legend>
+          <label style="margin-right: 15px;">
+            <input type="radio" name="gender" value="Male" [checked]="userform.value.gender === 'Male'" (change)="userform.patchValue({ gender: 'Male' })">
+            Male
+          </label>
+          <label style="margin-right: 15px;">
+            <input type="radio" name="gender" value="Female" [checked]="userform.value.gender === 'Female'" (change)="userform.patchValue({ gender: 'Female' })">
+            Female
+          </label>
+          <label>
+            <input type="radio" name="gender" value="Other" [checked]="userform.value.gender === 'Other'" (change)="userform.patchValue({ gender: 'Other' })">
+            Other
+          </label>
+        </fieldset>
+
+        <!-- Date of Birth -->
+        <div>
+          <label for="date_of_birth">Date of Birth</label>
+          <input id="date_of_birth" type="date" formControlName="date_of_birth">
+          <div class="error" *ngIf="userform.get('date_of_birth')?.touched && userform.get('date_of_birth')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('date_of_birth')?.errors?.['required']">Date of birth is required.</span>
+          </div>
+        </div>
+
+        <!-- Blood Group -->
+        <div>
+          <label for="blood_group">Blood Group</label>
+          <select id="blood_group" formControlName="blood_group"> 
+
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+          </select>
+          <div class="error" *ngIf="userform.get('blood_group')?.touched && userform.get('blood_group')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('blood_group')?.errors?.['required']">Blood group is required.</span>
+          </div>
+        </div>
+
+        <!-- Marital Status (Checkboxes) -->
+        <fieldset class="full">
+          <legend>Marital Status:</legend>
+          <div class="marital-group">
+            <label class="marital-option">
+              <input type="checkbox" [checked]="userform.value.marital_status === 'Married'" (change)="userform.patchValue({ marital_status: 'Married' })">
+              <span>Married</span>
+            </label>
+            <label class="marital-option">
+              <input type="checkbox" [checked]="userform.value.marital_status === 'Unmarried'" (change)="userform.patchValue({ marital_status: 'Unmarried' })">
+              <span>Unmarried</span>
+            </label>
+          </div>
+          <div class="error" *ngIf="userform.get('marital_status')?.touched && userform.get('marital_status')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('marital_status')?.errors?.['required']">Marital status is required.</span>
+          </div>
+        </fieldset>
+
+        <!-- Nationality -->
+        <div>
+          <label for="nationality">Nationality</label>
+          <input id="nationality" formControlName="nationality" placeholder="Nationality">
+          <div class="error" *ngIf="userform.get('nationality')?.touched && userform.get('nationality')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('nationality')?.errors?.['required']">Nationality is required.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="section">
+      <h3>Address</h3>
+      <div class="grid">
+        
+        <!-- Address Line 1 -->
+        <div>
+          <label for="address_line1">Address Line 1</label>
+          <input id="address_line1" formControlName="address_line1" placeholder="Address Line 1">
+          <div class="error" *ngIf="userform.get('address_line1')?.touched && userform.get('address_line1')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('address_line1')?.errors?.['required']">Address Line 1 is required.</span>
+          </div>
+        </div>
+
+        <!-- Address Line 2 -->
+        <div>
+          <label for="address_line2">Address Line 2</label>
+          <input id="address_line2" formControlName="address_line2" placeholder="Address Line 2">
+          <div class="error" *ngIf="userform.get('address_line2')?.touched && userform.get('address_line2')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('address_line2')?.errors?.['required']">Address Line 2 is required.</span>
+          </div>
+        </div>
+
+        <!-- City -->
+        <div>
+          <label for="city">City</label>
+          <input id="city" formControlName="city" placeholder="City">
+          <div class="error" *ngIf="userform.get('city')?.touched && userform.get('city')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('city')?.errors?.['required']">City is required.</span>
+          </div>
+        </div>
+
+        <!-- State -->
+        <div>
+          <label for="state">State</label>
+          <input id="state" formControlName="state" placeholder="State">
+          <div class="error" *ngIf="userform.get('state')?.touched && userform.get('state')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('state')?.errors?.['required']">State is required.</span>
+          </div>
+        </div>
+
+        <!-- Country -->
+        <div>
+          <label for="country">Country</label>
+          <input id="country" formControlName="country" placeholder="Country">
+          <div class="error" *ngIf="userform.get('country')?.touched && userform.get('country')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('country')?.errors?.['required']">Country is required.</span>
+          </div>
+        </div>
+
+        <!-- Pincode -->
+        <div>
+          <label for="pincode">Pincode</label>
+          <input id="pincode" formControlName="pincode" placeholder="Pincode">
+          <div class="error" *ngIf="userform.get('pincode')?.touched && userform.get('pincode')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('pincode')?.errors?.['required']">Pincode is required.</span>
+            <span *ngIf="userform.get('pincode')?.errors?.['pattern']">Pincode must be 5 or 6 digits.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee -->
+    <div class="section">
+      <h3>Employee Details</h3>
+      <div class="grid">
+        
+        <!-- Employee ID -->
+        <div>
+          <label for="employee_id">Employee ID</label>
+          <input id="employee_id" formControlName="employee_id" placeholder="Employee ID">
+          <div class="error" *ngIf="userform.get('employee_id')?.touched && userform.get('employee_id')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('employee_id')?.errors?.['required']">Employee ID is required.</span>
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label for="department">Department</label>
+          <input id="department" formControlName="department" placeholder="Department">
+          <div class="error" *ngIf="userform.get('department')?.touched && userform.get('department')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('department')?.errors?.['required']">Department is required.</span>
+          </div>
+        </div>
+
+        <!-- Designation -->
+        <div>
+          <label for="designation">Designation</label>
+          <input id="designation" formControlName="designation" placeholder="Designation">
+          <div class="error" *ngIf="userform.get('designation')?.touched && userform.get('designation')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('designation')?.errors?.['required']">Designation is required.</span>
+          </div>
+        </div>
+
+        <!-- Joining Date -->
+        <div>
+          <label for="joining_date">Joining Date</label>
+          <input id="joining_date" type="date" formControlName="joining_date">
+          <div class="error" *ngIf="userform.get('joining_date')?.touched && userform.get('joining_date')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('joining_date')?.errors?.['required']">Joining date is required.</span>
+          </div>
+        </div>
+
+        <!-- Work Location -->
+        <div>
+          <label for="work_location">Work Location</label>
+          <input id="work_location" formControlName="work_location" placeholder="Work Location">
+          <div class="error" *ngIf="userform.get('work_location')?.touched && userform.get('work_location')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('work_location')?.errors?.['required']">Work Location is required.</span>
+          </div>
+        </div>
+
+        <!-- Qualification -->
+        <div>
+          <label for="qualification">Qualification</label>
+          <input id="qualification" formControlName="qualification" placeholder="Qualification">
+          <div class="error" *ngIf="userform.get('qualification')?.touched && userform.get('qualification')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('qualification')?.errors?.['required']">Qualification is required.</span>
+          </div>
+        </div>
+
+        <!-- Experience Years -->
+        <div>
+          <label for="experience_years">Experience Years</label>
+          <input id="experience_years" formControlName="experience_years" placeholder="Experience Years">
+          <div class="error" *ngIf="userform.get('experience_years')?.touched && userform.get('experience_years')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('experience_years')?.errors?.['required']">Experience years is required.</span>
+            <span *ngIf="userform.get('experience_years')?.errors?.['pattern']">Experience years must be a number.</span>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div>
+          <label for="skills">Skills</label>
+          <input id="skills" formControlName="skills" placeholder="Skills">
+          <div class="error" *ngIf="userform.get('skills')?.touched && userform.get('skills')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+            <span *ngIf="userform.get('skills')?.errors?.['required']">Skills is required.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="section" *ngIf="!isSignupPage">
+      <h3>Account Role</h3>
+      <div>
+        <label for="role">Role</label>
+        <select id="role" formControlName="role">
+          <option value="">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+          <option value="Manager">Manager</option>
+        </select>
+        <div class="error" *ngIf="userform.get('role')?.touched && userform.get('role')?.invalid" style="color: #b71c1c; font-size: 12px; margin-top: 4px;">
+          <span *ngIf="userform.get('role')?.errors?.['required']">Role is required.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating...' : 'Create User' }}
+      </button>
+    </div>
+  </form>
+</div>

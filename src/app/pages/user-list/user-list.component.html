@@ -1,0 +1,115 @@
+<div class="page-card">
+  <h2>User List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.first_name }} {{ user.last_name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>
+
+          <!-- View allowed for admin and manager -->
+          <button (click)="openModal(user, 'view')">
+            View
+          </button>
+
+          <!-- Edit allowed only for admin -->
+          <button
+            *ngIf="currentUserRole === 'Admin'"
+            (click)="openModal(user, 'edit')">
+            Edit
+          </button>
+
+          <!-- Delete allowed only for admin -->
+          <button
+            *ngIf="currentUserRole === 'Admin'"
+            (click)="openModal(user, 'delete')">
+            Delete
+          </button>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" *ngIf="selectedUser">
+  <div class="modal">
+
+    <button class="close-btn" (click)="closeModal()">×</button>
+
+    <h2 *ngIf="mode==='view'">View User</h2>
+    <h2 *ngIf="mode==='edit'">Edit User</h2>
+    <h2 *ngIf="mode==='delete'">Delete User</h2>
+
+    <!-- VIEW / EDIT -->
+    <div *ngIf="mode !== 'delete'">
+      <label for="firstName">First Name</label>
+      <input
+        id="firstName"
+        [(ngModel)]="selectedUser.first_name"
+        [readonly]="mode==='view'">
+
+      <label for="lastName">Last Name</label>
+      <input
+        id="lastName"
+        [(ngModel)]="selectedUser.last_name"
+        [readonly]="mode==='view'">
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        [(ngModel)]="selectedUser.email"
+        [readonly]="mode==='view'">
+
+      <label for="phone">Phone</label>
+      <input
+        id="phone"
+        [(ngModel)]="selectedUser.phone"
+        [readonly]="mode==='view'">
+
+      <label for="gender">Gender</label>
+      <input
+        id="gender"
+        [(ngModel)]="selectedUser.gender"
+        [readonly]="mode==='view'">
+    </div>
+
+    <!-- DELETE -->
+    <p *ngIf="mode==='delete'">
+      Are you sure you want to delete
+      <b>{{ selectedUser.first_name }} {{ selectedUser.last_name }}</b>?
+    </p>
+
+    <div class="actions">
+      <button (click)="closeModal()">Close</button>
+
+      <!-- Save only for admin -->
+      <button
+        *ngIf="mode==='edit' && currentUserRole==='Admin'"
+        (click)="saveEdit(selectedUser.id, selectedUser)">
+        Save
+      </button>
+
+      <!-- Delete only for admin -->
+      <button
+        *ngIf="mode==='delete' && currentUserRole==='Admin'"
+        (click)="confirmDelete(selectedUser.id)">
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+</div>

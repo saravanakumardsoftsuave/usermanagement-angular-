@@ -1,0 +1,23 @@
+.signup-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.back-link {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.toggle-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.toggle-link:hover {
+  color: #f0f0f0;
+  text-decoration: underline;
+}

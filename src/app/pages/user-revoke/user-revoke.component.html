@@ -1,0 +1,25 @@
+<div class="page-card">
+  <h2>Deleted Users</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.first_name }} {{ user.last_name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td>
+          <button (click)="revokeUser(user.id)">Revoke</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
